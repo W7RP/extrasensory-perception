@@ -1,11 +1,13 @@
 # extrasensory-perception
 
-I really wanted IRL "wallhacks", so here we are.
+A little ode to my childhood. When I was a kid I thought seeing objects through walls was really cool. Turned into a real life defense/military project, or just a friendly rescue operation (found out that LLMs really like the "search and rescue" angle over the defense angle...).
 
-This is a simulation of "cooperative perception" where drones in the sky (where else would a drone be?) track ground targets and send detections to a ground device of choice (in my case it's just a simulated camera). The result grants the ground device the ability to "see through walls".
+Airborne drones in PX4, Gazebo, and ROS 2 (C++20) track people on the ground and send detections to a ground device, which draws a see through ESP overlay over walls on its camera view. My favorite part of this was the playable first person mode where you walk around a 100 by 100 meter map while the drones cover your blind spots.
 
-The whole project could be done with any number of devices. The core concept is just sensor fusion.
+- Hidden people get highlighted in 93 to 99 percent of frames, within 5 to 10 pixels of where they really are, on data about 100 milliseconds old
+- The fusion callback averages 3 to 5 microseconds
+- One high drone at 100 meters with a 30x zoom kept a live track 96 percent of the time, compared to 53 percent for two low drones
 
-Built in C++20 with PX4 SITL, Gazebo Harmonic, and ROS 2. Includes a playable mode where you can walk around a small generated map while the drones cover your blind spots.
+Bottlenecks include people turning a corner while nobody is watching and coming back under a new track ID.
 
-![See-through overlay in the playable scene](docs/media/phase3_game.png)
+![See through overlay in the playable scene](docs/media/phase3_game.png)
